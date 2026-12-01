@@ -3,7 +3,7 @@
 ### Applied AI Engineer · RAG · LLM agents · evaluation-first ML
 
 Nairobi, Kenya (EAT / GMT+3) · **Open to remote (worldwide) and relocation**
-[Email](mailto:leonardangen37@gmail.com) · [CV](https://github.com/Lennykipchumba33/Lennykipchumba33/blob/main/Leonard_Kipchumba_CV_2026.pdf)
+[Email](mailto:leonardangen37@gmail.com) · [CV](https://github.com/Lennykipchumba33/Lennykipchumba33/blob/main/Leonard_Kipchumba_CV_2026.docx)
 
 I build AI systems in Python where the hard part is not the demo, it is the **failure behaviour**: what the system does when retrieval finds nothing, when an agent loops, when a number is wrong. Four years shipping these into product workflows at SoftTech Startup, with tests, CI and documented limitations instead of notebooks.
 
@@ -18,14 +18,13 @@ The repositories below each answer a question a hiring team actually asks. Click
 
 An answer unsupported by a retrieved passage is not an answer. Below the relevance floor the model is *never called*; above it, every response ships with `doc#chunk` citations and their scores.
 
-| Measured on a 5-case suite | |
+| Measured on a hand-labelled set (22 questions) | |
 |---|---|
-| `recall` | 1.00 |
-| `top1` | 1.00 |
-| `abstention` | 1.00 |
-| `overall` | 1.00 |
+| `recall@1` / `recall@3` | 0.93 / 0.93 |
+| `MRR` | 0.93 |
+| Wrong answers at the default floor | 29% of unanswerable questions |
 
-34 tests, Ruff clean, CI on Python 3.10 / 3.11 / 3.12. `test_abstains_when_nothing_clears_the_bar` asserts on **control flow**, not output: the generator is never invoked when retrieval fails. That is the assertion most RAG repos are missing.
+51 tests, Ruff clean, CI on Python 3.10 / 3.11 / 3.12, and CI **gates on those numbers**. Two assertions carry the repository: `test_abstains_when_nothing_clears_the_bar` checks **control flow** rather than output (the generator is never invoked when retrieval fails), and the floor sweep shows that raising the threshold buys precision but never reaches zero wrong answers — so the fix is a better relevance signal, not a setting. The one question the retriever misses is a pure paraphrase with no shared word, kept in the set on purpose.
 
 `Python` · lexical retrieval · overlapping chunking · citation rendering · eval harness · licence audit
 
@@ -45,7 +44,7 @@ route: retrieve -> give_up
 evidence: none retrieved
 ```
 
-No third-party dependency for the control flow — the graph shapes mirror LangGraph's `StateGraph`, so nodes drop into a real graph, but the loop is plain Python and testable without mocking a framework. 25 tests, CI.
+No third-party dependency for the control flow — the graph shapes mirror LangGraph's `StateGraph`, so nodes drop into a real graph, but the loop is plain Python and testable without mocking a framework. The parity job is **blocking**: the same supervisor runs inside LangGraph 0.3.34 and both runners agree on route, trace and draft for all five demo questions. 25 tests plus 9 parity assertions, CI.
 
 `Python` · multi-agent orchestration · LangGraph-shaped state · budget enforcement · traceability
 
@@ -53,6 +52,8 @@ No third-party dependency for the control flow — the graph shapes mirror LangG
 **A test lab for the failures an AI assistant actually has — nine of them, each with a rule-based detector.**
 
 Hallucination, wrong tool calls, prompt injection, privacy leaks, bad memory, wrong citations, API failure and slow responses, unsafe medical or financial answers. JSON probes carry their own expectations; the output is a severity-weighted score, a baseline diff, JUnit XML, an exit code and optional PostgreSQL / OpenTelemetry export.
+
+The judge is measured too: 29 hand-labelled answers, **97% agreement** with a human (Cohen's κ 0.92), one false pass published in `results/JUDGE.md` rather than tuned away.
 
 ```text
 pass 29/35 (82.9%)   weighted score 0.860
