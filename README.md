@@ -1,8 +1,4 @@
-# Leonard Kipchumba
-
-### Applied AI Engineer · RAG · LLM agents · evaluation-first ML
-
-Nairobi, Kenya (EAT / GMT+3) · **Open to remote (worldwide) and relocation**
+Applied AI Engineer · RAG · LLM agents · evaluation-fi (EAT / GMT+3) · **Open to remote (worldwide) and relocation**
 [Email](mailto:leonardangen37@gmail.com) · [CV](https://github.com/Lennykipchumba33/Lennykipchumba33/blob/main/Leonard_Kipchumba_CV_2026.docx)
 
 I build AI systems in Python where the hard part is not the demo, it is the **failure behaviour**: what the system does when retrieval finds nothing, when an agent loops, when a number is wrong. Four years shipping these into product workflows at SoftTech Startup, with tests, CI and documented limitations instead of notebooks.
@@ -11,9 +7,9 @@ The repositories below each answer a question a hiring team actually asks. Click
 
 ---
 
-## Flagship work
+Flagship work
 
-### 1. [grounded-rag-engine](https://github.com/Lennykipchumba33/grounded-rag-engine)
+#1. [grounded-rag-engine](https://github.com/Lennykipchumba33/grounded-rag-engine)
 **RAG that abstains when the evidence is not there — and scores that separately.**
 
 An answer unsupported by a retrieved passage is not an answer. Below the relevance floor the model is *never called*; above it, every response ships with `doc#chunk` citations and their scores.
